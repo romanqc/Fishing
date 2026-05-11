@@ -1,0 +1,734 @@
+\documentclass[11pt]{article}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{mdframed}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tocloft}
+\usetikzlibrary{arrows.meta, decorations.markings, calc}
+
+% ── Colors ────────────────────────────────────────────────────────────────────
+\definecolor{deepblue}{RGB}{10, 20, 60}
+\definecolor{stargold}{RGB}{200, 170, 80}
+\definecolor{slate}{RGB}{59, 74, 107}
+\definecolor{codebg}{RGB}{26, 31, 48}
+\definecolor{codecomment}{RGB}{100, 130, 170}
+\definecolor{codekw}{RGB}{130, 180, 255}
+\definecolor{codestr}{RGB}{180, 220, 140}
+\definecolor{codenumber}{RGB}{210, 160, 100}
+\definecolor{codenormal}{RGB}{136, 204, 255}
+\definecolor{framecolor}{RGB}{59, 74, 107}
+\definecolor{lightbg}{RGB}{244, 246, 251}
+\definecolor{midgray}{RGB}{136, 153, 170}
+
+% ── Listings style ────────────────────────────────────────────────────────────
+\lstdefinelanguage{Processing}{
+  morekeywords={void, float, int, class, new, this, import, public,
+                if, while, for, return, true, false, ArrayList,
+                pushStyle, popStyle, strokeWeight, stroke, point,
+                line, noFill, box, lights, background, fullScreen,
+                random, sqrt, println, P3D, PVector, boolean, min},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+}
+
+\lstset{
+  language=Processing,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{codenormal},
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestr},
+  numberstyle=\tiny\color{codenumber},
+  numbers=left,
+  numbersep=10pt,
+  frame=single,
+  framerule=0.6pt,
+  rulecolor=\color{framecolor},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=16pt,
+  xrightmargin=4pt,
+  aboveskip=12pt,
+  belowskip=8pt,
+  captionpos=b,
+}
+
+% ── Section formatting ────────────────────────────────────────────────────────
+\titleformat{\section}{\large\bfseries\color{deepblue}}{}{0em}{}[\color{stargold}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{slate}}{}{0em}{}
+\titlespacing{\section}{0pt}{18pt}{8pt}
+\titlespacing{\subsection}{0pt}{12pt}{4pt}
+
+% ── TOC styling ───────────────────────────────────────────────────────────────
+\renewcommand{\cftsecfont}{\color{deepblue}}
+\renewcommand{\cftsecpagefont}{\color{midgray}}
+\renewcommand{\cftsubsecfont}{\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\color{midgray}}
+
+% ── Math shorthand ────────────────────────────────────────────────────────────
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+% ── Framed definition box ─────────────────────────────────────────────────────
+\mdfdefinestyle{defbox}{
+  linecolor=framecolor,
+  backgroundcolor=lightbg,
+  linewidth=1pt,
+  innertopmargin=10pt,
+  innerbottommargin=10pt,
+  innerleftmargin=14pt,
+  innerrightmargin=14pt,
+}
+
+% ── Pipeline box (slightly warmer tint) ───────────────────────────────────────
+\mdfdefinestyle{pipebox}{
+  linecolor=stargold,
+  backgroundcolor=lightbg,
+  linewidth=1pt,
+  innertopmargin=10pt,
+  innerbottommargin=10pt,
+  innerleftmargin=14pt,
+  innerrightmargin=14pt,
+}
+
+% ── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=deepblue,
+  urlcolor=slate,
+}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Cover Page ────────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\fontsize{52}{60}\selectfont\bfseries\color{deepblue} FISHING}\\[10pt]
+  \noindent\color{stargold}\rule{0.6\linewidth}{1.2pt}\\[18pt]
+  {\large\color{deepblue} Roman Quentin Chavez}\\[6pt]
+  {\normalsize\color{midgray} ART 2701 MAPS Final Project $\cdot$ Spring 2025}\\[4pt]
+  {\small\color{midgray}
+    Processing $\cdot$ Procreate $\cdot$ Procreate Dreams $\cdot$ Premiere Pro}
+  \vfill
+\end{titlepage}
+
+% ── Artist Statement ──────────────────────────────────────────────────────────
+\section{Artist Statement}
+
+\textit{Fishing} is a piece about navigation: not just the kind that gets you
+from one place to another, but the kind that happens in relationships. The boy on
+the river is not alone. He is in active conversation with the water beneath him, the fish
+below that, the rod in his hands, the hook at the end of the line. Each element
+holds one another together. The river holds the fish. The fish---sustenance for the boy. The boat carries him forward. And the rod, an extension of himself. None of these relationships are
+incidental, but they are all necessary. I didn't have time to make this, but I would like to include the boy returning the bones of the fish to the water.
+
+I came into this work thinking about \emph{co-navigation}. I feel like this word in particular came up a lot for me this semester. The boy is navigating the river. He is reading it,
+traveling with it, casting into it. When he reels the line back in, the universe
+behind him turns. Stars cycle. I wanted that moment (the mundane act of
+cyclicity) to open outward into something cosmic. Fishing can be the universe.
+
+To make this happen, I worked across four medias. I used \textbf{ Java Processing} to
+build a mathematically precise 3D environment that I could navigate and use as a
+reference scaffolding. I traced and drew the final imagery in \textbf{Procreate},
+using the Processing render as an underlying guide so that the perspective of the
+stars and scene would hold correctly across frames. I animated some of the sequences in
+\textbf{Procreate Dreams}, and brought everything together (timing, sound,
+finishing) in \textbf{Premiere Pro} as well as movement and editing of the sprites. The pipeline was itself a kind of
+co-navigation: each tool leaning on the one before it.
+
+Mathematically, I was drawn to two problems: where the stars live, and how the
+camera moves. For the stars, I needed a way to describe space that was neither
+too close to the subject nor too far: a shell, a punctured neighborhood, a
+region to situate the stars. For the camera, I needed
+movement that felt organic rather than mechanical: a curve that remembers
+where it came from and knows where it's going. The cubic B\'{e}zier path gave
+me that. The camera is sort of fishing too.
+
+\medskip
+\noindent\itshape This piece grows from a semester spent thinking about what it
+means to move through space with others, to let mathematics describe not just
+position but relation. I hope this piece holds some of that.
+
+\normalfont
+\newpage
+
+% ── Table of Contents ─────────────────────────────────────────────────────────
+\tableofcontents
+\newpage
+
+% ── Overview ──────────────────────────────────────────────────────────────────
+\section{Overview}
+
+\textit{Fishing} is a mixed-media animated piece made across four tools:
+Processing, Procreate, Procreate Dreams, and Premiere Pro. The final work is a
+hand-drawn animation, but the hand-drawing was made possible by mathematics.
+
+The central methodological decision was to use Processing not as the final
+output, but as a \emph{3D reference scaffold}. I built a fully navigable 3D
+scene in Processing: a star field constrained to a precise spherical shell,
+a camera that follows a cubic B\'{e}zier arc through the space. I then
+used that render as an underlay to trace over in Procreate. This solved a
+problem that would otherwise have been extremely difficult to handle by hand:
+as the camera moves through 3D space, the apparent positions of the stars
+shift with perspective. By having the Processing sketch do that perspectival
+work mathematically, I could focus the drawing on the expressive, hand-made
+quality of each frame without worrying about whether the stars were drifting
+incorrectly.
+
+The piece depicts a boy fishing in a river. The water, the boat, the fish, the
+fishing rod, and the boy are all in relation: each holding or depending on
+the other. When the boy reels in his line, the starfield behind him cycles,
+opening the intimate scene of fishing outward into something cosmic.
+
+% ── Methodology ───────────────────────────────────────────────────────────────
+\section{Methodology}
+
+\subsection{The Pipeline}
+
+The production of \textit{Fishing} followed a four-stage pipeline in which each
+tool handed off to the next:
+
+\begin{mdframed}[style=pipebox]
+\textbf{Production Pipeline.}
+\[
+  \texttt{Processing}
+  \;\longrightarrow\;
+  \texttt{Procreate}
+  \;\longrightarrow\;
+  \texttt{Procreate Dreams}
+  \;\longrightarrow\;
+  \texttt{Premiere Pro}
+\]
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt]
+  \item \textbf{Processing}: Build the mathematically precise 3D environment:
+    star field in a spherical shell, camera path along a cubic B\'{e}zier curve.
+    Navigate and export frames as perspective-correct reference renders.
+  \item \textbf{Procreate}: Trace and draw the final hand-made imagery over
+    the Processing reference. The 3D perspective of the stars is already solved;
+    the artist focuses entirely on line quality, texture, and feeling.
+  \item \textbf{Procreate Dreams}: Assemble the drawn frames into an
+    animation, controlling timing, sequencing, and motion between scenes.
+  \item \textbf{Premiere Pro}: Final edit: sound, color, pacing, and
+    finishing.
+\end{enumerate}
+\end{mdframed}
+
+\subsection{Why Processing as Scaffold}
+
+The key insight behind this workflow is that \emph{perspectivity is hard to
+fake by hand across time}. A static drawing of a starfield is manageable:
+you can place stars intuitively and it reads correctly. But as soon as the
+camera moves, each star must shift its apparent position in a way that is
+consistent with 3D projection. Doing that frame-by-frame by hand, without a
+reference, would introduce drift, inconsistency, and visual noise that would
+undercut the piece.
+
+By building the scene in Processing first (with mathematically placed stars
+in $\mathcal{S}(\eps, \delta)$ and a camera tracing a B\'{e}zier arc) the
+perspectival problem was fully delegated to the computer. The Processing render
+became a kind of animated blueprint. Each frame of the Procreate drawing had
+a correct, spatially coherent reference underneath it, and the hand-drawn line
+could move freely on top of that structure without needing to re-derive the
+geometry.
+
+This is, in a sense, the same logic as using a light box in traditional
+animation: the structure underneath holds the difficult spatial truth so the
+surface can hold the expressive, human one.
+
+\subsection{Division of Labor Across Media}
+
+\begin{center}
+\begin{tabular}{>{\bfseries}l p{9cm}}
+  \toprule
+  Tool & Role in the piece \\
+  \midrule
+  Processing &
+    Mathematical scaffold: 3D star placement, camera path, perspective
+    rendering. Not seen in the final work, but structurally present in every
+    frame. \\[6pt]
+  Procreate &
+    Hand-drawn imagery: the boy, the boat, the river, the fish, the rod.
+    Traced over Processing reference frames. The visible surface of the piece. \\[6pt]
+  Procreate Dreams &
+    Animation and sequencing: timing the reel, the star cycle, the
+    motion of water. \\[6pt]
+  Premiere Pro &
+    Final assembly: sound design, color grading, pacing, export. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ── Mathematical Framework ────────────────────────────────────────────────────
+\section{Mathematical Framework}
+
+\subsection{The Ambient Space}
+
+Let the scene be embedded in $\R^3$ with the rectangular prism centered at the
+origin $\mathbf{0} = (0,0,0)$. Each star is a point
+$\mathbf{p} = (x, y, z) \in \R^3$, and its distance from the origin is the
+standard Euclidean norm
+\[
+  \norm{\mathbf{p}} = \sqrt{x^2 + y^2 + z^2}.
+\]
+
+\subsection{The Punctured Spherical Shell}
+
+The star field is constrained to lie in a \emph{punctured neighborhood} of the
+origin: a spherical shell with an inner exclusion radius $\eps$ and an outer
+boundary radius $\delta$. No star is placed inside the closed ball
+$\overline{B}(\mathbf{0},\eps)$, and no star is placed outside the open ball
+$B(\mathbf{0},\delta)$.
+
+\begin{mdframed}[style=defbox]
+\textbf{Definition (Spherical Shell).}
+Let $\eps, \delta \in \R_{>0}$ with $\eps < \delta$.
+The \emph{star domain} is the open spherical shell
+\[
+  \mathcal{S}(\eps, \delta)
+  \;=\;
+  \bigl\{\,\mathbf{p} \in \R^3 \;\big|\; \eps < \norm{\mathbf{p}} < \delta\,\bigr\}.
+\]
+No star is placed inside the closed ball $\overline{B}(\mathbf{0},\eps)$,
+and no star is placed outside the open ball $B(\mathbf{0},\delta)$.
+\end{mdframed}
+
+\vspace{0.4em}
+The star domain is the deleted $\delta$-neighborhood with the inner
+$\eps$-ball removed:
+\[
+  \mathcal{S}(\eps,\delta)
+  \;=\;
+  \underbrace{B(\mathbf{0},\delta)}_{\text{outer ball}}
+  \;\setminus\;
+  \underbrace{\overline{B}(\mathbf{0},\eps)}_{\text{excluded core}}.
+\]
+
+\subsection{Star Placement Criterion}
+
+A candidate point $\mathbf{p} = (x,y,z)$ is accepted into the star field if
+and only if
+\[
+  \boxed{\eps \;<\; \sqrt{x^2+y^2+z^2} \;<\; \delta,
+  \qquad \eps = 80,\quad \delta = 400.}
+\]
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.82\textwidth]{images/stars.jpg}
+  \caption{Notebook diagrams: the star shell geometry in $\R^1$ and $\R^2$
+  (Figures~1.1--1.2), the 3D exclusion zone with point $p$ at $(0,0,0)$
+  (Figure~1.3), and the layered rendering structure of the \textit{Fishing}
+  scene. These sketches were made during the planning phase, before the
+  Processing scaffold was built.}
+\end{figure}
+
+% ── Camera Path ───────────────────────────────────────────────────────────────
+\section{Camera Path: Cubic B\'{e}zier Curve in $\R^3$}
+
+\subsection{Motivation}
+
+Rather than linearly interpolating the camera position between two points
+(which produces a mechanical, robotic feel) the sketch drives the camera eye
+along a \emph{cubic B\'{e}zier curve} in $\R^3$. The curve is parameterized by
+$t \in [0,1]$ and shaped by four control points. The two interior handles pull
+the path without the camera ever passing through them, producing a smooth
+cinematic arc from the $Z$ axis down through the grid plane to a final resting
+point below the water on the $X$ axis.
+
+Because this camera path was computed mathematically and rendered in Processing,
+the apparent positions of all stars in $\mathcal{S}(\eps, \delta)$ shifted
+correctly with perspective at every point along the arc. This is what made the
+Procreate tracing reliable: the reference was geometrically honest.
+
+\subsection{The Cubic B\'{e}zier Formula}
+
+Let $\bP_0, \bP_1, \bP_2, \bP_3 \in \R^3$ be the four control points. The
+cubic B\'{e}zier curve is the map $B : [0,1] \to \R^3$:
+
+\begin{mdframed}[style=defbox]
+\[
+  B(t) \;=\; (1-t)^3\,\bP_0
+           + 3(1-t)^2 t\,\bP_1
+           + 3(1-t)\,t^2\,\bP_2
+           + t^3\,\bP_3,
+  \qquad t \in [0,1].
+\]
+\end{mdframed}
+
+\noindent
+Note $B(0) = \bP_0$ and $B(1) = \bP_3$, so the camera passes exactly through
+the endpoints and is only \emph{attracted toward} the handles $\bP_1$
+and $\bP_2$.
+
+\subsection{Bernstein Polynomial Form}
+
+The scalar coefficients are the degree-3 \emph{Bernstein basis polynomials}:
+\[
+  b_{0,3}(t) = (1-t)^3, \quad
+  b_{1,3}(t) = 3(1-t)^2 t, \quad
+  b_{2,3}(t) = 3(1-t)\,t^2, \quad
+  b_{3,3}(t) = t^3.
+\]
+These satisfy $\sum_{k=0}^{3} b_{k,3}(t) = 1$ for all $t$, so $B(t)$ is
+always a convex combination of the control points: the entire camera path
+lies inside the \emph{convex hull} of $\{\bP_0, \bP_1, \bP_2, \bP_3\}$.
+
+\subsection{Componentwise Expansion}
+
+Writing $\bP_i = (x_i, y_i, z_i)$, the three coordinate functions are each
+independent cubic polynomials:
+\begin{align*}
+  B_x(t) &= (1-t)^3 x_0 + 3(1-t)^2 t\, x_1 + 3(1-t)t^2 x_2 + t^3 x_3, \\
+  B_y(t) &= (1-t)^3 y_0 + 3(1-t)^2 t\, y_1 + 3(1-t)t^2 y_2 + t^3 y_3, \\
+  B_z(t) &= (1-t)^3 z_0 + 3(1-t)^2 t\, z_1 + 3(1-t)t^2 z_2 + t^3 z_3.
+\end{align*}
+
+\subsection{Control Points}
+
+The four control points route the camera from the $Z$ axis, down through the
+grid plane, and around to the $X$ axis:
+
+\medskip
+\begin{center}
+\begin{tabular}{>{\ttfamily}l l l}
+  \toprule
+  \normalfont\textbf{Point} & \textbf{Coordinates} & \textbf{Role} \\
+  \midrule
+  P\textsubscript{0} & $(0,\ -150,\ 400)$
+    & Start: above and back on the $Z$ axis \\
+  P\textsubscript{1} & $(0,\ -150,\ 300)$
+    & Handle: holds height, pulls inward on $Z$ \\
+  P\textsubscript{2} & $(300,\ 250,\ 100)$
+    & Handle: swings toward $X$, drops below plane \\
+  P\textsubscript{3} & $(400,\ 300,\ 0)$
+    & End: on $X$ axis, below the water \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.82\textwidth]{images/camera.jpg}
+  \caption{Notebook diagrams: camera movement arc through three positions on the
+  sphere (left) --- sketched to plan how the Procreate tracing would need to
+  shift across frames --- and the B\'{e}zier curve with labeled control points
+  $\bP_1$, $\bP_2$, $\bP_3$ and the camera matrix signature (right).}
+\end{figure}
+
+\subsection{Velocity and Smoothness}
+
+Differentiating $B(t)$ gives the tangent vector at any point along the path:
+\[
+  B'(t) = 3(1-t)^2(\bP_1 - \bP_0)
+        + 6(1-t)t\,(\bP_2 - \bP_1)
+        + 3t^2(\bP_3 - \bP_2).
+\]
+At the endpoints specifically:
+\[
+  B'(0) = 3(\bP_1 - \bP_0), \qquad B'(1) = 3(\bP_3 - \bP_2).
+\]
+Since $B'(t)$ is continuous on $[0,1]$, the path is $C^1$: no corners or
+kinks. The camera moves as water moves.
+
+% ── Implementation ────────────────────────────────────────────────────────────
+\section{Implementation}
+
+The following code constitutes the Processing scaffold: the mathematical
+engine underneath the piece. It was not the final artwork, but it made the
+final artwork possible.
+
+\subsection{Main Sketch Loop}
+
+\begin{lstlisting}[caption={Setup and main draw loop}]
+import peasy.*;
+PeasyCam cam;
+Stars starField;
+boolean hideBelow = false;
+float waveT = 0;
+float bezierT = 0;
+boolean moving = false;
+
+void setup() {
+  fullScreen(P3D);
+  cam = new PeasyCam(this, 300);
+  cam.setMinimumDistance(50);
+  cam.setMaximumDistance(1000);
+  float epsilon = 80;
+  float delta   = 400;
+  starField = new Stars(1500, epsilon, delta);
+}
+
+void draw() {
+  background(0);
+  lights();
+  if (moving) {
+    bezierT = min(bezierT + 0.0005, 1.0);
+    cam.setActive(false);
+    PVector eye = cubicBezier(bezierT, P0, P1, P2, P3);
+    camera(eye.x, eye.y, eye.z,   // eye on Bezier curve
+           0, 0, 0,                // look-at: origin always
+           0, 1, 0);               // up vector
+  }
+  noFill();
+  stroke(80, 160, 255);
+  strokeWeight(1);
+  box(30, 20, 80);
+  waveT += 0.003;
+}
+
+void keyPressed() {
+  if (key == 's') hideBelow = !hideBelow;
+  if (key == 'r') moving = true;
+}
+\end{lstlisting}
+
+\subsection{Cubic B\'{e}zier Evaluation}
+
+\begin{lstlisting}[caption={Control points and cubicBezier() function}]
+PVector P0 = new PVector(0,   -150, 400);
+PVector P1 = new PVector(0,   -150, 300);
+PVector P2 = new PVector(300,  250, 100);
+PVector P3 = new PVector(400,  300,   0);
+
+PVector cubicBezier(float t, PVector p0, PVector p1,
+                              PVector p2, PVector p3) {
+  float u  = 1 - t;
+  float u2 = u * u;
+  float u3 = u2 * u;
+  float t2 = t * t;
+  float t3 = t2 * t;
+  return new PVector(
+    u3*p0.x + 3*u2*t*p1.x + 3*u*t2*p2.x + t3*p3.x,
+    u3*p0.y + 3*u2*t*p1.y + 3*u*t2*p2.y + t3*p3.y,
+    u3*p0.z + 3*u2*t*p1.z + 3*u*t2*p2.z + t3*p3.z
+  );
+}
+\end{lstlisting}
+
+\subsection{The \texttt{Stars} Class}
+
+\begin{lstlisting}[caption={Stars container --- shell sampling via rejection}]
+import java.util.ArrayList;
+
+class Stars {
+  float r1;          // epsilon
+  float r2;          // delta
+  int numStars;
+  ArrayList<Star> stars;
+
+  Stars(int numStars, float r1, float r2) {
+    this.r1 = r1;  this.r2 = r2;
+    this.numStars = numStars;
+    this.stars = new ArrayList<Star>();
+    fillStars();
+  }
+
+  void fillStars() {
+    int attempts = 0;
+    while (stars.size() < numStars && attempts < numStars * 20) {
+      attempts++;
+      float x = random(-r2, r2);
+      float y = random(-r2, r2);
+      float z = random(-r2, r2);
+      float d = sqrt(x*x + y*y + z*z);
+      if (d > r1 && d < r2) stars.add(new Star(x, y, z));
+    }
+  }
+
+  void draw() { for (Star s : stars) s.draw(); }
+}
+\end{lstlisting}
+
+\subsection{The \texttt{Star} Class}
+
+\begin{lstlisting}[caption={Star rendering with hide-below toggle and cross flare}]
+class Star {
+  Point pos;
+  float brightness;
+  float size;
+
+  Star(float x, float y, float z) {
+    this.pos        = new Point(x, y, z);
+    this.brightness = random(150, 255);
+    this.size       = random(1.5, 4.0);
+  }
+
+  void draw() {
+    if (hideBelow && pos.y > 0) return;
+    pushStyle();
+    strokeWeight(size);
+    stroke(brightness, brightness, brightness * 0.92);
+    point(pos.x, pos.y, pos.z);
+    if (brightness > 220) {
+      strokeWeight(0.4);
+      stroke(brightness, brightness, brightness, 80);
+      float fl = size * 2.5;
+      line(pos.x-fl, pos.y, pos.z, pos.x+fl, pos.y, pos.z);
+      line(pos.x, pos.y-fl, pos.z, pos.x, pos.y+fl, pos.z);
+    }
+    popStyle();
+  }
+}
+\end{lstlisting}
+
+% \begin{figure}[h]
+%   \centering
+%   \includegraphics[width=0.82\textwidth]{images/rod.jpg}
+%   \caption{Notebook diagrams: the Star Class definition with limit points and
+%   cross-flare geometry (left); the \textit{Fishing} scene layer structure:
+%   water layer (fore), air layer (far/ground), canvas layer (mid), and the
+%   two-plane decomposition with hand ($\Pi_1$) and rod ($\Pi_2$) (right). These
+%   layer divisions informed how the Procreate drawing was organized across
+%   separate layers.}
+% \end{figure}
+
+% ── Semester Reflection ───────────────────────────────────────────────────────
+\section{Semester Reflection}
+
+I came to this project as a student of two disciplines that most
+people assume have nothing to say to one another. In the American
+Indian and Indigenous Studies Program I learned that knowledge is
+relational, space and time are inseparable, and that the
+question of who gets to know and how is never innocent.
+
+When you take a three-dimensional object and confine it to a
+two-dimensional plane with a boundary, you deform it. Information
+that lived in the third dimension has nowhere to go. The object
+had its own internal structure, its own geometry that had been
+iterated on and refined over a long time, and the projection
+cannot recover that. Mapping back is not possible. What you have
+in the image is not the original thing; it is what survives the
+confinement.
+
+This is what settler law did to Indigenous sovereignty. Not a
+translation, but a projection onto a space too small to hold it,
+with a boundary that was never negotiated, followed by the claim
+that the image was the thing. The original geometry, including
+relational structures, governance systems, and ways of organizing
+life across land and time, does not survive one-to-one. You cannot
+simply invert the projection and recover what was there because
+the inverse does not exist. Mathematically, a non-injective map
+has no inverse. Historically, that is the structure of
+dispossession.
+
+I did not expect these two educations to illuminate each other
+the way they have. I have come to believe that this is what it
+looks like when you study both seriously. It is not analogy or
+metaphor, but the same structure appearing in two places at once,
+waiting to be named.
+
+If the inverse does not exist, then the work ahead cannot be a
+return to an original state as if nothing has happened. Change is
+not an interruption; it is continuous. The question is not how to
+go back, but how to move forward without erasing what has been
+lost and without repeating the conditions that produced that
+loss.
+
+Acknowledging dispossession is part of that work, but it is not
+the end of it. We must also attend to the mechanisms of change,
+including the forces that compress, extract, and simplify, and
+the forces that sustain, relate, and regenerate. This requires
+observation in the fullest sense. It means paying attention to
+the signals that move through our communities, to seasonal
+shifts, to absences as much as presences, and to the ways
+relationships stretch, break, and are repaired.
+
+In mathematics, when information is lost under projection, one
+does not pretend it can be perfectly recovered. Instead, one
+changes the problem. One introduces new constraints, new points
+of view, or additional structures that allow something meaningful
+to be rebuilt, not as a replica, but as a continuation. The same
+is true here. The future will not be an inversion of the past.
+It must be co-generated.
+
+Co-generation requires relationship, not in the abstract, but as
+practice. It involves sharing knowledge, sharing space and time,
+and sharing responsibility. It requires conavigation, which means
+moving together through conditions that are themselves changing,
+without assuming that any one system holds the complete map. No
+single projection is sufficient. It is only through multiple
+perspectives held in relation that depth begins to re-emerge.
+
+This is where adaptability and perseverance become essential.
+Adaptability is not the abandonment of structure, but the ability
+to respond while remaining grounded in relation. Perseverance is
+not endurance alone, but the commitment to continue building and
+rebuilding those relations even when conditions are unstable.
+
+To study ecological calendars in this context is to take this
+seriously. These are not just records of seasonal events. They
+are relational systems that encode how communities observe,
+respond, and move with change over time. They teach a mode of
+attention and a mode of coordination. They are, in a precise
+sense, guides for co-navigation.
+
+The work ahead is not to recover a lost three-dimensional world
+from a flattened image. It is to participate in the ongoing
+reconstitution of relational space itself. This means recognizing
+that we are already inside the system we are trying to understand,
+and that our actions are part of its geometry.
+
+A shared future will not emerge from a single framework imposed
+onto others. It must be built through relationships that are
+accountable to place, to history, and to one another. This is not
+a return. It is a commitment to co-create, with care, the
+conditions under which many worlds can continue to exist.
+
+
+\medskip
+\noindent\itshape I am grateful for a semester that let me think slowly, draw
+in notebooks, and make a boy go fishing in a universe of carefully placed
+stars.
+
+\normalfont
+
+% ── Summary ───────────────────────────────────────────────────────────────────
+\section{Summary}
+
+The star field lives in the shell
+\[
+  \mathcal{S}(\eps, \delta)
+  = \bigl\{\mathbf{p} \in \R^3 \;\big|\; \eps < \norm{\mathbf{p}} < \delta \bigr\},
+  \qquad \eps = 80,\quad \delta = 400.
+\]
+The camera eye traces the cubic B\'{e}zier path
+\[
+  B(t) = (1-t)^3\bP_0 + 3(1-t)^2 t\,\bP_1 + 3(1-t)t^2\bP_2 + t^3\bP_3,
+  \quad t \in [0,1],
+\]
+beginning above the scene on the $Z$ axis and ending below the grid plane on
+the $X$ axis. These mathematical structures were the scaffold beneath the
+piece: rendered in Processing, traced in Procreate, animated in Procreate
+Dreams, and finished in Premiere Pro. The universe turns. The boy fishes. The
+mathematics holds.
+
+\vspace{2em}
+\noindent\color{stargold}\rule{\linewidth}{0.6pt}
+\vspace{0.4em}
+\begin{center}
+  \small\color{midgray}
+  Processing $\;\cdot\;$ Procreate $\;\cdot\;$
+  Procreate Dreams $\;\cdot\;$ Premiere Pro
+  $\;\cdot\;$ Spring 2025
+\end{center}
+
+\end{document}

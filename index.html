@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fishing — Roman Quentin Chavez</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        macros: {
+          eps:  '\\varepsilon',
+          R:    '\\mathbb{R}',
+          bP:   '\\mathbf{P}',
+          norm: ['\\left\\|#1\\right\\|', 1]
+        },
+        packages: {'[+]': ['ams']}
+      },
+      options: {
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+
+  <style>
+    /* ── Variables ─────────────────────────────────── */
+    :root {
+      --deepblue:   #0a143c;
+      --stargold:   #c8aa50;
+      --slate:      #3b4a6b;
+      --codebg:     #1a1f30;
+      --lightbg:    #f4f6fb;
+      --midgray:    #8899aa;
+      --text:       #1c1f2e;
+      --bodymax:    720px;
+    }
+
+    /* ── Reset & Base ──────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--text);
+      background: #fff;
+    }
+
+    /* ── Cover ─────────────────────────────────────── */
+    #cover {
+      background: var(--deepblue);
+      color: #fff;
+      text-align: center;
+      padding: 90px 40px 80px;
+    }
+
+    #cover h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(64px, 12vw, 110px);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .cover-rule {
+      width: 340px;
+      max-width: 80%;
+      height: 1px;
+      background: var(--stargold);
+      margin: 0 auto 24px;
+    }
+
+    #cover .author {
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 8px;
+    }
+
+    #cover .meta {
+      font-size: 0.85rem;
+      color: var(--midgray);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Video ─────────────────────────────────────── */
+    #video-section {
+      background: var(--deepblue);
+      padding: 0 0 60px;
+    }
+
+    .video-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      max-height: 540px;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ── Table of Contents ─────────────────────────── */
+    #toc {
+      background: var(--lightbg);
+      border-left: 3px solid var(--stargold);
+      max-width: var(--bodymax);
+      margin: 48px auto;
+      padding: 28px 36px;
+    }
+
+    #toc h2 {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--midgray);
+      font-family: 'EB Garamond', serif;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    #toc ol {
+      list-style: none;
+      counter-reset: toc;
+      padding: 0;
+    }
+
+    #toc ol li {
+      counter-increment: toc;
+      padding: 3px 0;
+      font-size: 0.95rem;
+    }
+
+    #toc ol li::before {
+      content: counter(toc) ". ";
+      color: var(--stargold);
+      font-weight: 600;
+    }
+
+    #toc a {
+      color: var(--deepblue);
+      text-decoration: none;
+    }
+
+    #toc a:hover { text-decoration: underline; }
+
+    /* ── Main Content ──────────────────────────────── */
+    main {
+      max-width: var(--bodymax);
+      margin: 0 auto;
+      padding: 0 32px 80px;
+    }
+
+    /* ── Sections ──────────────────────────────────── */
+    section {
+      margin-top: 56px;
+    }
+
+    h2.section-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--deepblue);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--stargold);
+    }
+
+    h3.subsection-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin-top: 32px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-top: 0.9em;
+    }
+
+    em { font-style: italic; }
+    strong { font-weight: 600; }
+
+    /* ── Definition / Pipeline Boxes ──────────────── */
+    .defbox, .pipebox {
+      border: 1px solid var(--slate);
+      background: var(--lightbg);
+      border-radius: 2px;
+      padding: 18px 22px;
+      margin: 20px 0;
+    }
+
+    .pipebox {
+      border-color: var(--stargold);
+    }
+
+    .defbox p.box-label,
+    .pipebox p.box-label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      margin-top: 0;
+    }
+
+    /* ── Display Math ──────────────────────────────── */
+    .math-display {
+      overflow-x: auto;
+      margin: 20px 0;
+      padding: 4px 0;
+    }
+
+    /* ── Tables ────────────────────────────────────── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      margin: 20px 0;
+    }
+
+    .data-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--deepblue);
+      border-bottom: 2px solid var(--slate);
+      padding: 8px 12px;
+    }
+
+    .data-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #dde2ef;
+      vertical-align: top;
+    }
+
+    .data-table td:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      color: var(--slate);
+      white-space: nowrap;
+    }
+
+    /* ── Code Blocks ───────────────────────────────── */
+    .code-block {
+      background: var(--codebg);
+      border: 1px solid var(--slate);
+      border-radius: 3px;
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+
+    .code-caption {
+      font-size: 0.78rem;
+      font-family: 'EB Garamond', serif;
+      color: var(--midgray);
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(59,74,107,0.5);
+      letter-spacing: 0.03em;
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 18px 16px;
+    }
+
+    .code-block code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: #88ccff;
+    }
+
+    /* Processing syntax colors */
+    .kw  { color: #82b4ff; font-weight: 500; }
+    .cm  { color: #6482aa; font-style: italic; }
+    .st  { color: #b4dc8c; }
+    .nm  { color: #d2a064; }
+    .fn  { color: #a0d4ff; }
+
+    /* ── Figure / Images ───────────────────────────── */
+    figure {
+      margin: 28px 0;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #dde2ef;
+    }
+
+    figcaption {
+      font-size: 0.84rem;
+      color: var(--midgray);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* ── Pipeline list ─────────────────────────────── */
+    .pipeline-list {
+      list-style: none;
+      counter-reset: pip;
+      padding: 0;
+      margin-top: 12px;
+    }
+
+    .pipeline-list li {
+      counter-increment: pip;
+      padding: 6px 0 6px 2.4em;
+      position: relative;
+      font-size: 0.97rem;
+    }
+
+    .pipeline-list li::before {
+      content: counter(pip) ".";
+      position: absolute;
+      left: 0;
+      font-weight: 600;
+      color: var(--stargold);
+    }
+
+    /* ── Italic block quote ────────────────────────── */
+    .statement-close {
+      font-style: italic;
+      color: var(--slate);
+      margin-top: 20px;
+      border-left: 2px solid var(--stargold);
+      padding-left: 16px;
+    }
+
+    /* ── Summary rule ──────────────────────────────── */
+    .summary-rule {
+      height: 1px;
+      background: var(--stargold);
+      margin: 48px 0 14px;
+    }
+
+    .summary-credits {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--midgray);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Align equations ───────────────────────────── */
+    .align-block {
+      overflow-x: auto;
+    }
+
+    /* ── Responsive ────────────────────────────────── */
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      main { padding: 0 18px 60px; }
+      #cover { padding: 60px 24px 50px; }
+      .video-container { height: 56vw; max-height: none; }
+      #toc { margin: 32px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Cover ──────────────────────────────────────────────────────────────── -->
+<header id="cover">
+  <h1>FISHING</h1>
+  <div class="cover-rule"></div>
+  <p class="author">Roman Quentin Chavez</p>
+  <p class="meta">ART 2701 MAPS Final Project &middot; Spring 2025</p>
+  <p class="meta" style="margin-top:6px;">Processing &middot; Procreate &middot; Procreate Dreams &middot; Premiere Pro</p>
+</header>
+
+<!-- ── Video ──────────────────────────────────────────────────────────────── -->
+<div id="video-section">
+  <div class="video-wrap">
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube.com/embed/9ZeYSJloO7I"
+        title="Fishing — Roman Quentin Chavez"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ── Table of Contents ──────────────────────────────────────────────────── -->
+<div id="toc" style="max-width:720px; margin:48px auto;">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#statement">Artist Statement</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#methodology">Methodology</a></li>
+    <li><a href="#math">Mathematical Framework</a></li>
+    <li><a href="#camera">Camera Path: Cubic Bézier Curve in ℝ³</a></li>
+    <li><a href="#implementation">Implementation</a></li>
+    <li><a href="#reflection">Semester Reflection</a></li>
+    <li><a href="#summary">Summary</a></li>
+  </ol>
+</div>
+
+<!-- ── Main ───────────────────────────────────────────────────────────────── -->
+<main>
+
+  <!-- ── Artist Statement ───────────────────────────────────────────────── -->
+  <section id="statement">
+    <h2 class="section-title">Artist Statement</h2>
+
+    <p><em>Fishing</em> is a piece about navigation: not just the kind that gets you from one place to another, but the kind that happens in relationships. The boy on the river is not alone. He is in active conversation with the water beneath him, the fish below that, the rod in his hands, the hook at the end of the line. Each element holds one another together. The river holds the fish. The fish—sustenance for the boy. The boat carries him forward. And the rod, an extension of himself. None of these relationships are incidental, but they are all necessary. I didn't have time to make this, but I would like to include the boy returning the bones of the fish to the water.</p>
+
+    <p>I came into this work thinking about <em>co-navigation</em>. I feel like this word in particular came up a lot for me this semester. The boy is navigating the river. He is reading it, traveling with it, casting into it. When he reels the line back in, the universe behind him turns. Stars cycle. I wanted that moment—the mundane act of cyclicity—to open outward into something cosmic. Fishing can be the universe.</p>
+
+    <p>To make this happen, I worked across four medias. I used <strong>Java Processing</strong> to build a mathematically precise 3D environment that I could navigate and use as a reference scaffolding. I traced and drew the final imagery in <strong>Procreate</strong>, using the Processing render as an underlying guide so that the perspective of the stars and scene would hold correctly across frames. I animated some of the sequences in <strong>Procreate Dreams</strong>, and brought everything together in <strong>Premiere Pro</strong>. The pipeline was itself a kind of co-navigation: each tool leaning on the one before it.</p>
+
+    <p>Mathematically, I was drawn to two problems: where the stars live, and how the camera moves. For the stars, I needed a way to describe space that was neither too close to the subject nor too far: a shell, a punctured neighborhood, a region to situate the stars. For the camera, I needed movement that felt organic rather than mechanical: a curve that remembers where it came from and knows where it's going. The cubic Bézier path gave me that. The camera is sort of fishing too.</p>
+
+    <p class="statement-close">This piece grows from a semester spent thinking about what it means to move through space with others, to let mathematics describe not just position but relation. I hope this piece holds some of that.</p>
+  </section>
+
+  <!-- ── Overview ───────────────────────────────────────────────────────── -->
+  <section id="overview">
+    <h2 class="section-title">Overview</h2>
+
+    <p><em>Fishing</em> is a mixed-media animated piece made across four tools: Processing, Procreate, Procreate Dreams, and Premiere Pro. The final work is a hand-drawn animation, but the hand-drawing was made possible by mathematics.</p>
+
+    <p>The central methodological decision was to use Processing not as the final output, but as a <em>3D reference scaffold</em>. I built a fully navigable 3D scene in Processing: a star field constrained to a precise spherical shell, a camera that follows a cubic Bézier arc through the space. I then used that render as an underlay to trace over in Procreate. This solved a problem that would otherwise have been extremely difficult to handle by hand: as the camera moves through 3D space, the apparent positions of the stars shift with perspective. By having the Processing sketch do that perspectival work mathematically, I could focus the drawing on the expressive, hand-made quality of each frame without worrying about whether the stars were drifting incorrectly.</p>
+
+    <p>The piece depicts a boy fishing in a river. The water, the boat, the fish, the fishing rod, and the boy are all in relation: each holding or depending on the other. When the boy reels in his line, the starfield behind him cycles, opening the intimate scene of fishing outward into something cosmic.</p>
+  </section>
+
+  <!-- ── Methodology ────────────────────────────────────────────────────── -->
+  <section id="methodology">
+    <h2 class="section-title">Methodology</h2>
+
+    <h3 class="subsection-title">The Pipeline</h3>
+
+    <div class="pipebox">
+      <p class="box-label">Production Pipeline.</p>
+      <div class="math-display">
+        \[ \texttt{Processing} \;\longrightarrow\; \texttt{Procreate} \;\longrightarrow\; \texttt{Procreate Dreams} \;\longrightarrow\; \texttt{Premiere Pro} \]
+      </div>
+      <ol class="pipeline-list">
+        <li><strong>Processing</strong>: Build the mathematically precise 3D environment: star field in a spherical shell, camera path along a cubic Bézier curve. Navigate and export frames as perspective-correct reference renders.</li>
+        <li><strong>Procreate</strong>: Trace and draw the final hand-made imagery over the Processing reference. The 3D perspective of the stars is already solved; the artist focuses entirely on line quality, texture, and feeling.</li>
+        <li><strong>Procreate Dreams</strong>: Assemble the drawn frames into an animation, controlling timing, sequencing, and motion between scenes.</li>
+        <li><strong>Premiere Pro</strong>: Final edit: sound, color, pacing, and finishing.</li>
+      </ol>
+    </div>
+
+    <h3 class="subsection-title">Why Processing as Scaffold</h3>
+
+    <p>The key insight behind this workflow is that <em>perspectivity is hard to fake by hand across time</em>. A static drawing of a starfield is manageable: you can place stars intuitively and it reads correctly. But as soon as the camera moves, each star must shift its apparent position in a way that is consistent with 3D projection. Doing that frame-by-frame by hand, without a reference, would introduce drift, inconsistency, and visual noise that would undercut the piece.</p>
+
+    <p>By building the scene in Processing first—with mathematically placed stars in \(\mathcal{S}(\eps, \delta)\) and a camera tracing a Bézier arc—the perspectival problem was fully delegated to the computer. The Processing render became a kind of animated blueprint. Each frame of the Procreate drawing had a correct, spatially coherent reference underneath it, and the hand-drawn line could move freely on top of that structure without needing to re-derive the geometry.</p>
+
+    <p>This is, in a sense, the same logic as using a light box in traditional animation: the structure underneath holds the difficult spatial truth so the surface can hold the expressive, human one.</p>
+
+    <h3 class="subsection-title">Division of Labor Across Media</h3>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Role in the piece</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Processing</td>
+          <td>Mathematical scaffold: 3D star placement, camera path, perspective rendering. Not seen in the final work, but structurally present in every frame.</td>
+        </tr>
+        <tr>
+          <td>Procreate</td>
+          <td>Hand-drawn imagery: the boy, the boat, the river, the fish, the rod. Traced over Processing reference frames. The visible surface of the piece.</td>
+        </tr>
+        <tr>
+          <td>Procreate Dreams</td>
+          <td>Animation and sequencing: timing the reel, the star cycle, the motion of water.</td>
+        </tr>
+        <tr>
+          <td>Premiere Pro</td>
+          <td>Final assembly: sound design, color grading, pacing, export.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── Mathematical Framework ─────────────────────────────────────────── -->
+  <section id="math">
+    <h2 class="section-title">Mathematical Framework</h2>
+
+    <h3 class="subsection-title">The Ambient Space</h3>
+
+    <p>Let the scene be embedded in \(\R^3\) with the rectangular prism centered at the origin \(\mathbf{0} = (0,0,0)\). Each star is a point \(\mathbf{p} = (x, y, z) \in \R^3\), and its distance from the origin is the standard Euclidean norm</p>
+    <div class="math-display">
+      \[ \norm{\mathbf{p}} = \sqrt{x^2 + y^2 + z^2}. \]
+    </div>
+
+    <h3 class="subsection-title">The Punctured Spherical Shell</h3>
+
+    <p>The star field is constrained to lie in a <em>punctured neighborhood</em> of the origin: a spherical shell with an inner exclusion radius \(\eps\) and an outer boundary radius \(\delta\). No star is placed inside the closed ball \(\overline{B}(\mathbf{0},\eps)\), and no star is placed outside the open ball \(B(\mathbf{0},\delta)\).</p>
+
+    <div class="defbox">
+      <p class="box-label">Definition (Spherical Shell).</p>
+      <p>Let \(\eps, \delta \in \R_{>0}\) with \(\eps < \delta\). The <em>star domain</em> is the open spherical shell</p>
+      <div class="math-display">
+        \[ \mathcal{S}(\eps, \delta) \;=\; \bigl\{\,\mathbf{p} \in \R^3 \;\big|\; \eps < \norm{\mathbf{p}} < \delta\,\bigr\}. \]
+      </div>
+      <p>No star is placed inside the closed ball \(\overline{B}(\mathbf{0},\eps)\), and no star is placed outside the open ball \(B(\mathbf{0},\delta)\).</p>
+    </div>
+
+    <p>The star domain is the deleted \(\delta\)-neighborhood with the inner \(\eps\)-ball removed:</p>
+    <div class="math-display">
+      \[ \mathcal{S}(\eps,\delta) \;=\; \underbrace{B(\mathbf{0},\delta)}_{\text{outer ball}} \;\setminus\; \underbrace{\overline{B}(\mathbf{0},\eps)}_{\text{excluded core}}. \]
+    </div>
+
+    <h3 class="subsection-title">Star Placement Criterion</h3>
+
+    <p>A candidate point \(\mathbf{p} = (x,y,z)\) is accepted into the star field if and only if</p>
+    <div class="math-display">
+      \[ \boxed{\eps \;<\; \sqrt{x^2+y^2+z^2} \;<\; \delta, \qquad \eps = 80,\quad \delta = 400.} \]
+    </div>
+
+    <figure>
+      <img src="images/stars.jpg" alt="Notebook diagrams: star shell geometry" />
+      <figcaption>Notebook diagrams: the star shell geometry in \(\R^1\) and \(\R^2\) (Figures 1.1–1.2), the 3D exclusion zone with point \(p\) at \((0,0,0)\) (Figure 1.3), and the layered rendering structure of the <em>Fishing</em> scene. These sketches were made during the planning phase, before the Processing scaffold was built.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ── Camera Path ─────────────────────────────────────────────────────── -->
+  <section id="camera">
+    <h2 class="section-title">Camera Path: Cubic Bézier Curve in \(\R^3\)</h2>
+
+    <h3 class="subsection-title">Motivation</h3>
+
+    <p>Rather than linearly interpolating the camera position between two points (which produces a mechanical, robotic feel) the sketch drives the camera eye along a <em>cubic Bézier curve</em> in \(\R^3\). The curve is parameterized by \(t \in [0,1]\) and shaped by four control points. The two interior handles pull the path without the camera ever passing through them, producing a smooth cinematic arc from the \(Z\) axis down through the grid plane to a final resting point below the water on the \(X\) axis.</p>
+
+    <p>Because this camera path was computed mathematically and rendered in Processing, the apparent positions of all stars in \(\mathcal{S}(\eps, \delta)\) shifted correctly with perspective at every point along the arc. This is what made the Procreate tracing reliable: the reference was geometrically honest.</p>
+
+    <h3 class="subsection-title">The Cubic Bézier Formula</h3>
+
+    <p>Let \(\bP_0, \bP_1, \bP_2, \bP_3 \in \R^3\) be the four control points. The cubic Bézier curve is the map \(B : [0,1] \to \R^3\):</p>
+
+    <div class="defbox">
+      <div class="math-display">
+        \[ B(t) \;=\; (1-t)^3\,\bP_0 + 3(1-t)^2 t\,\bP_1 + 3(1-t)\,t^2\,\bP_2 + t^3\,\bP_3, \qquad t \in [0,1]. \]
+      </div>
+    </div>
+
+    <p>Note \(B(0) = \bP_0\) and \(B(1) = \bP_3\), so the camera passes exactly through the endpoints and is only <em>attracted toward</em> the handles \(\bP_1\) and \(\bP_2\).</p>
+
+    <h3 class="subsection-title">Bernstein Polynomial Form</h3>
+
+    <p>The scalar coefficients are the degree-3 <em>Bernstein basis polynomials</em>:</p>
+    <div class="math-display">
+      \[ b_{0,3}(t) = (1-t)^3, \quad b_{1,3}(t) = 3(1-t)^2 t, \quad b_{2,3}(t) = 3(1-t)\,t^2, \quad b_{3,3}(t) = t^3. \]
+    </div>
+
+    <p>These satisfy \(\sum_{k=0}^{3} b_{k,3}(t) = 1\) for all \(t\), so \(B(t)\) is always a convex combination of the control points: the entire camera path lies inside the <em>convex hull</em> of \(\{\bP_0, \bP_1, \bP_2, \bP_3\}\).</p>
+
+    <h3 class="subsection-title">Componentwise Expansion</h3>
+
+    <p>Writing \(\bP_i = (x_i, y_i, z_i)\), the three coordinate functions are each independent cubic polynomials:</p>
+    <div class="math-display align-block">
+      \[\begin{aligned}
+        B_x(t) &= (1-t)^3 x_0 + 3(1-t)^2 t\, x_1 + 3(1-t)t^2 x_2 + t^3 x_3, \\
+        B_y(t) &= (1-t)^3 y_0 + 3(1-t)^2 t\, y_1 + 3(1-t)t^2 y_2 + t^3 y_3, \\
+        B_z(t) &= (1-t)^3 z_0 + 3(1-t)^2 t\, z_1 + 3(1-t)t^2 z_2 + t^3 z_3.
+      \end{aligned}\]
+    </div>
+
+    <h3 class="subsection-title">Control Points</h3>
+
+    <p>The four control points route the camera from the \(Z\) axis, down through the grid plane, and around to the \(X\) axis:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Point</th><th>Coordinates</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>P₀</td><td>\((0,\ -150,\ 400)\)</td><td>Start: above and back on the \(Z\) axis</td></tr>
+        <tr><td>P₁</td><td>\((0,\ -150,\ 300)\)</td><td>Handle: holds height, pulls inward on \(Z\)</td></tr>
+        <tr><td>P₂</td><td>\((300,\ 250,\ 100)\)</td><td>Handle: swings toward \(X\), drops below plane</td></tr>
+        <tr><td>P₃</td><td>\((400,\ 300,\ 0)\)</td><td>End: on \(X\) axis, below the water</td></tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <img src="images/camera.jpg" alt="Notebook diagrams: camera movement arc and Bézier curve" />
+      <figcaption>Notebook diagrams: camera movement arc through three positions on the sphere (left)—sketched to plan how the Procreate tracing would need to shift across frames—and the Bézier curve with labeled control points \(\bP_1\), \(\bP_2\), \(\bP_3\) and the camera matrix signature (right).</figcaption>
+    </figure>
+
+    <h3 class="subsection-title">Velocity and Smoothness</h3>
+
+    <p>Differentiating \(B(t)\) gives the tangent vector at any point along the path:</p>
+    <div class="math-display">
+      \[ B'(t) = 3(1-t)^2(\bP_1 - \bP_0) + 6(1-t)t\,(\bP_2 - \bP_1) + 3t^2(\bP_3 - \bP_2). \]
+    </div>
+    <p>At the endpoints specifically:</p>
+    <div class="math-display">
+      \[ B'(0) = 3(\bP_1 - \bP_0), \qquad B'(1) = 3(\bP_3 - \bP_2). \]
+    </div>
+    <p>Since \(B'(t)\) is continuous on \([0,1]\), the path is \(C^1\): no corners or kinks. The camera moves as water moves.</p>
+  </section>
+
+  <!-- ── Implementation ─────────────────────────────────────────────────── -->
+  <section id="implementation">
+    <h2 class="section-title">Implementation</h2>
+
+    <p>The following code constitutes the Processing scaffold: the mathematical engine underneath the piece. It was not the final artwork, but it made the final artwork possible.</p>
+
+    <h3 class="subsection-title">Main Sketch Loop</h3>
+
+    <div class="code-block">
+      <div class="code-caption">Listing 1 — Setup and main draw loop</div>
+      <pre><code><span class="kw">import</span> peasy.*;
+PeasyCam cam;
+Stars starField;
+<span class="kw">boolean</span> hideBelow = <span class="kw">false</span>;
+<span class="kw">float</span> waveT = <span class="nm">0</span>;
+<span class="kw">float</span> bezierT = <span class="nm">0</span>;
+<span class="kw">boolean</span> moving = <span class="kw">false</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">fullScreen</span>(P3D);
+  cam = <span class="kw">new</span> PeasyCam(<span class="kw">this</span>, <span class="nm">300</span>);
+  cam.<span class="fn">setMinimumDistance</span>(<span class="nm">50</span>);
+  cam.<span class="fn">setMaximumDistance</span>(<span class="nm">1000</span>);
+  <span class="kw">float</span> epsilon = <span class="nm">80</span>;
+  <span class="kw">float</span> delta   = <span class="nm">400</span>;
+  starField = <span class="kw">new</span> Stars(<span class="nm">1500</span>, epsilon, delta);
+}
+
+<span class="kw">void</span> <span class="fn">draw</span>() {
+  <span class="fn">background</span>(<span class="nm">0</span>);
+  <span class="fn">lights</span>();
+  <span class="kw">if</span> (moving) {
+    bezierT = <span class="fn">min</span>(bezierT + <span class="nm">0.0005</span>, <span class="nm">1.0</span>);
+    cam.<span class="fn">setActive</span>(<span class="kw">false</span>);
+    PVector eye = <span class="fn">cubicBezier</span>(bezierT, P0, P1, P2, P3);
+    <span class="fn">camera</span>(eye.x, eye.y, eye.z,   <span class="cm">// eye on Bezier curve</span>
+           <span class="nm">0</span>, <span class="nm">0</span>, <span class="nm">0</span>,                <span class="cm">// look-at: origin always</span>
+           <span class="nm">0</span>, <span class="nm">1</span>, <span class="nm">0</span>);               <span class="cm">// up vector</span>
+  }
+  <span class="fn">noFill</span>();
+  <span class="fn">stroke</span>(<span class="nm">80</span>, <span class="nm">160</span>, <span class="nm">255</span>);
+  <span class="fn">strokeWeight</span>(<span class="nm">1</span>);
+  <span class="fn">box</span>(<span class="nm">30</span>, <span class="nm">20</span>, <span class="nm">80</span>);
+  waveT += <span class="nm">0.003</span>;
+}
+
+<span class="kw">void</span> <span class="fn">keyPressed</span>() {
+  <span class="kw">if</span> (key == <span class="st">'s'</span>) hideBelow = !hideBelow;
+  <span class="kw">if</span> (key == <span class="st">'r'</span>) moving = <span class="kw">true</span>;
+}</code></pre>
+    </div>
+
+    <h3 class="subsection-title">Cubic Bézier Evaluation</h3>
+
+    <div class="code-block">
+      <div class="code-caption">Listing 2 — Control points and cubicBezier() function</div>
+      <pre><code>PVector P0 = <span class="kw">new</span> PVector(<span class="nm">0</span>,   <span class="nm">-150</span>, <span class="nm">400</span>);
+PVector P1 = <span class="kw">new</span> PVector(<span class="nm">0</span>,   <span class="nm">-150</span>, <span class="nm">300</span>);
+PVector P2 = <span class="kw">new</span> PVector(<span class="nm">300</span>,  <span class="nm">250</span>, <span class="nm">100</span>);
+PVector P3 = <span class="kw">new</span> PVector(<span class="nm">400</span>,  <span class="nm">300</span>,   <span class="nm">0</span>);
+
+PVector <span class="fn">cubicBezier</span>(<span class="kw">float</span> t, PVector p0, PVector p1,
+                              PVector p2, PVector p3) {
+  <span class="kw">float</span> u  = <span class="nm">1</span> - t;
+  <span class="kw">float</span> u2 = u * u;
+  <span class="kw">float</span> u3 = u2 * u;
+  <span class="kw">float</span> t2 = t * t;
+  <span class="kw">float</span> t3 = t2 * t;
+  <span class="kw">return new</span> PVector(
+    u3*p0.x + <span class="nm">3</span>*u2*t*p1.x + <span class="nm">3</span>*u*t2*p2.x + t3*p3.x,
+    u3*p0.y + <span class="nm">3</span>*u2*t*p1.y + <span class="nm">3</span>*u*t2*p2.y + t3*p3.y,
+    u3*p0.z + <span class="nm">3</span>*u2*t*p1.z + <span class="nm">3</span>*u*t2*p2.z + t3*p3.z
+  );
+}</code></pre>
+    </div>
+
+    <h3 class="subsection-title">The <code style="font-family:'JetBrains Mono',monospace;font-size:0.9em;color:var(--slate)">Stars</code> Class</h3>
+
+    <div class="code-block">
+      <div class="code-caption">Listing 3 — Stars container: shell sampling via rejection</div>
+      <pre><code><span class="kw">import</span> java.util.ArrayList;
+
+<span class="kw">class</span> Stars {
+  <span class="kw">float</span> r1;          <span class="cm">// epsilon</span>
+  <span class="kw">float</span> r2;          <span class="cm">// delta</span>
+  <span class="kw">int</span> numStars;
+  ArrayList&lt;Star&gt; stars;
+
+  <span class="fn">Stars</span>(<span class="kw">int</span> numStars, <span class="kw">float</span> r1, <span class="kw">float</span> r2) {
+    <span class="kw">this</span>.r1 = r1;  <span class="kw">this</span>.r2 = r2;
+    <span class="kw">this</span>.numStars = numStars;
+    <span class="kw">this</span>.stars = <span class="kw">new</span> ArrayList&lt;Star&gt;();
+    <span class="fn">fillStars</span>();
+  }
+
+  <span class="kw">void</span> <span class="fn">fillStars</span>() {
+    <span class="kw">int</span> attempts = <span class="nm">0</span>;
+    <span class="kw">while</span> (stars.<span class="fn">size</span>() &lt; numStars &amp;&amp; attempts &lt; numStars * <span class="nm">20</span>) {
+      attempts++;
+      <span class="kw">float</span> x = <span class="fn">random</span>(-r2, r2);
+      <span class="kw">float</span> y = <span class="fn">random</span>(-r2, r2);
+      <span class="kw">float</span> z = <span class="fn">random</span>(-r2, r2);
+      <span class="kw">float</span> d = <span class="fn">sqrt</span>(x*x + y*y + z*z);
+      <span class="kw">if</span> (d &gt; r1 &amp;&amp; d &lt; r2) stars.<span class="fn">add</span>(<span class="kw">new</span> Star(x, y, z));
+    }
+  }
+
+  <span class="kw">void</span> <span class="fn">draw</span>() { <span class="kw">for</span> (Star s : stars) s.<span class="fn">draw</span>(); }
+}</code></pre>
+    </div>
+
+    <h3 class="subsection-title">The <code style="font-family:'JetBrains Mono',monospace;font-size:0.9em;color:var(--slate)">Star</code> Class</h3>
+
+    <div class="code-block">
+      <div class="code-caption">Listing 4 — Star rendering with hide-below toggle and cross flare</div>
+      <pre><code><span class="kw">class</span> Star {
+  Point pos;
+  <span class="kw">float</span> brightness;
+  <span class="kw">float</span> size;
+
+  <span class="fn">Star</span>(<span class="kw">float</span> x, <span class="kw">float</span> y, <span class="kw">float</span> z) {
+    <span class="kw">this</span>.pos        = <span class="kw">new</span> Point(x, y, z);
+    <span class="kw">this</span>.brightness = <span class="fn">random</span>(<span class="nm">150</span>, <span class="nm">255</span>);
+    <span class="kw">this</span>.size       = <span class="fn">random</span>(<span class="nm">1.5</span>, <span class="nm">4.0</span>);
+  }
+
+  <span class="kw">void</span> <span class="fn">draw</span>() {
+    <span class="kw">if</span> (hideBelow &amp;&amp; pos.y &gt; <span class="nm">0</span>) <span class="kw">return</span>;
+    <span class="fn">pushStyle</span>();
+    <span class="fn">strokeWeight</span>(size);
+    <span class="fn">stroke</span>(brightness, brightness, brightness * <span class="nm">0.92</span>);
+    <span class="fn">point</span>(pos.x, pos.y, pos.z);
+    <span class="kw">if</span> (brightness &gt; <span class="nm">220</span>) {
+      <span class="fn">strokeWeight</span>(<span class="nm">0.4</span>);
+      <span class="fn">stroke</span>(brightness, brightness, brightness, <span class="nm">80</span>);
+      <span class="kw">float</span> fl = size * <span class="nm">2.5</span>;
+      <span class="fn">line</span>(pos.x-fl, pos.y, pos.z, pos.x+fl, pos.y, pos.z);
+      <span class="fn">line</span>(pos.x, pos.y-fl, pos.z, pos.x, pos.y+fl, pos.z);
+    }
+    <span class="fn">popStyle</span>();
+  }
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ── Semester Reflection ─────────────────────────────────────────────── -->
+  <section id="reflection">
+    <h2 class="section-title">Semester Reflection</h2>
+
+    <p>I came to this project as a student of two disciplines that most people assume have nothing to say to one another. In the American Indian and Indigenous Studies Program I learned that knowledge is relational, space and time are inseparable, and that the question of who gets to know and how is never innocent.</p>
+
+    <p>When you take a three-dimensional object and confine it to a two-dimensional plane with a boundary, you deform it. Information that lived in the third dimension has nowhere to go. The object had its own internal structure, its own geometry that had been iterated on and refined over a long time, and the projection cannot recover that. Mapping back is not possible. What you have in the image is not the original thing; it is what survives the confinement.</p>
+
+    <p>This is what settler law did to Indigenous sovereignty. Not a translation, but a projection onto a space too small to hold it, with a boundary that was never negotiated, followed by the claim that the image was the thing. The original geometry—including relational structures, governance systems, and ways of organizing life across land and time—does not survive one-to-one. You cannot simply invert the projection and recover what was there because the inverse does not exist. Mathematically, a non-injective map has no inverse. Historically, that is the structure of dispossession.</p>
+
+    <p>I did not expect these two educations to illuminate each other the way they have. I have come to believe that this is what it looks like when you study both seriously. It is not analogy or metaphor, but the same structure appearing in two places at once, waiting to be named.</p>
+
+    <p>If the inverse does not exist, then the work ahead cannot be a return to an original state as if nothing has happened. Change is not an interruption; it is continuous. The question is not how to go back, but how to move forward without erasing what has been lost and without repeating the conditions that produced that loss.</p>
+
+    <p>Acknowledging dispossession is part of that work, but it is not the end of it. We must also attend to the mechanisms of change—including the forces that compress, extract, and simplify, and the forces that sustain, relate, and regenerate. This requires observation in the fullest sense. It means paying attention to the signals that move through our communities, to seasonal shifts, to absences as much as presences, and to the ways relationships stretch, break, and are repaired.</p>
+
+    <p>In mathematics, when information is lost under projection, one does not pretend it can be perfectly recovered. Instead, one changes the problem. One introduces new constraints, new points of view, or additional structures that allow something meaningful to be rebuilt—not as a replica, but as a continuation. The same is true here. The future will not be an inversion of the past. It must be co-generated.</p>
+
+    <p>Co-generation requires relationship, not in the abstract, but as practice. It involves sharing knowledge, sharing space and time, and sharing responsibility. It requires conavigation, which means moving together through conditions that are themselves changing, without assuming that any one system holds the complete map. No single projection is sufficient. It is only through multiple perspectives held in relation that depth begins to re-emerge.</p>
+
+    <p>This is where adaptability and perseverance become essential. Adaptability is not the abandonment of structure, but the ability to respond while remaining grounded in relation. Perseverance is not endurance alone, but the commitment to continue building and rebuilding those relations even when conditions are unstable.</p>
+
+    <p>To study ecological calendars in this context is to take this seriously. These are not just records of seasonal events. They are relational systems that encode how communities observe, respond, and move with change over time. They teach a mode of attention and a mode of coordination. They are, in a precise sense, guides for co-navigation.</p>
+
+    <p>The work ahead is not to recover a lost three-dimensional world from a flattened image. It is to participate in the ongoing reconstitution of relational space itself. This means recognizing that we are already inside the system we are trying to understand, and that our actions are part of its geometry.</p>
+
+    <p>A shared future will not emerge from a single framework imposed onto others. It must be built through relationships that are accountable to place, to history, and to one another. This is not a return. It is a commitment to co-create, with care, the conditions under which many worlds can continue to exist.</p>
+
+    <p class="statement-close">I am grateful for a semester that let me think slowly, draw in notebooks, and make a boy go fishing in a universe of carefully placed stars.</p>
+  </section>
+
+  <!-- ── Summary ─────────────────────────────────────────────────────────── -->
+  <section id="summary">
+    <h2 class="section-title">Summary</h2>
+
+    <p>The star field lives in the shell</p>
+    <div class="math-display">
+      \[ \mathcal{S}(\eps, \delta) = \bigl\{\mathbf{p} \in \R^3 \;\big|\; \eps < \norm{\mathbf{p}} < \delta \bigr\}, \qquad \eps = 80,\quad \delta = 400. \]
+    </div>
+    <p>The camera eye traces the cubic Bézier path</p>
+    <div class="math-display">
+      \[ B(t) = (1-t)^3\bP_0 + 3(1-t)^2 t\,\bP_1 + 3(1-t)t^2\bP_2 + t^3\bP_3, \quad t \in [0,1], \]
+    </div>
+    <p>beginning above the scene on the \(Z\) axis and ending below the grid plane on the \(X\) axis. These mathematical structures were the scaffold beneath the piece: rendered in Processing, traced in Procreate, animated in Procreate Dreams, and finished in Premiere Pro. The universe turns. The boy fishes. The mathematics holds.</p>
+
+    <div class="summary-rule"></div>
+    <p class="summary-credits">Processing &nbsp;&middot;&nbsp; Procreate &nbsp;&middot;&nbsp; Procreate Dreams &nbsp;&middot;&nbsp; Premiere Pro &nbsp;&middot;&nbsp; Spring 2025</p>
+  </section>
+
+</main>
+</body>
+</html>
